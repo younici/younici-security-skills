@@ -1,0 +1,36 @@
+Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+
+Copyright (c) Trail of Bits, Inc.
+Upstream source: https://github.com/trailofbits/skills
+
+This directory contains materials adapted from Trail of Bits' open-source
+security skills (`differential-review`, `insecure-defaults`, `fp-check`,
+`audit-context-building`, and `agentic-actions-auditor`), licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International Public License
+(CC BY-SA 4.0).
+
+Full Legal Code:
+  https://creativecommons.org/licenses/by-sa/4.0/legalcode
+
+Summary of Terms:
+- Attribution (BY): You must give appropriate credit to Trail of Bits, provide
+  a link to the license, and indicate if changes were made.
+- ShareAlike (SA): If you remix, transform, or build upon the material in this
+  directory, you must distribute your contributions under the same CC BY-SA 4.0
+  license as the original.
+- No additional restrictions: You may not apply legal terms or technological
+  measures that legally restrict others from doing anything the license permits.
+
+Disclaimer of Warranties and Limitation of Liability:
+Unless otherwise separately undertaken by the Licensor, to the extent possible,
+the Licensor offers the Licensed Material as-is and as-available, and makes no
+representations or warranties of any kind concerning the Licensed Material,
+whether express, implied, statutory, or other.
+
+Modifications made in this copy (see also ../../NOTICE.md):
+- Removed unused Claude-plugin-only files (`workflows/`, `tests/`, `.claude-plugin/`,
+  `commands/`, `agents/openai.yaml`, SVG assets).
+- Replaced `{baseDir}/references/...` template strings with relative Markdown links.
+- Enforced strictly read-only instructions (removed `git checkout <baseline_commit>`,
+  mandatory report-file writes, unregistered plugin subagent dispatches, and
+  executable PoC creation instructions).
