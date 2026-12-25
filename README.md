@@ -1,6 +1,6 @@
 # younici-security-skills
 
-Unified, token-efficient security audit & secure-coding skills for AI coding agents (**Antigravity**, **Claude Code**, **OpenAI Codex**, **OpenCode**, **GitHub Copilot CLI**, and **Oh My Pi**).
+Unified, token-efficient security audit & secure-coding skills built primarily for **Google Antigravity (`agy`)**, with experimental cross-harness adapter docs (`CLAUDE.md`, `AGENTS.md`, `HARNESSES.md`) for **Claude Code**, **OpenAI Codex**, **OpenCode**, **GitHub Copilot CLI**, and **Oh My Pi**. *(All Node.js scripts and Cloudflare's `claude`/`opencode` CLI runners are tested; live multi-agent orchestration outside Antigravity is currently experimental.)*
 
 Combines three complementary open-source security engines behind one deterministic zero-token triage script (`scripts/triage-diff.cjs`) with zero overlapping runs:
 - **VibeSec** — secure coding invariants & compact web bypass checklists (`build`, `quick`)
@@ -37,7 +37,7 @@ Both skills are **100% standalone** (no cross-directory runtime dependency) and 
 
 - **Zero-token deterministic triage (`scripts/triage-diff.cjs`):** skips non-security assets while never skipping agent-steering files (`AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `SKILL.md`, `.mcp.json`), catches unauthenticated API routes/Server Actions/ORMs (Prisma, Drizzle, SQLAlchemy 1.x/2.0, Django, FastAPI `Depends(current_user)`), Go/Rust/Java sinks, and `package.json` lifecycle scripts.
 - **Hostile-repository hardened:** wraps all git operations via `safe-git.cjs` (`GIT_CONFIG_COUNT` driver overrides, `diff.noprefix=false`, `diff.mnemonicPrefix=false`, `--` option termination), reads files via `target-files.cjs` (`O_NOFOLLOW`), and writes `--dump-diff` atomically outside `--repo` with canonical symlink & hardlink protection.
-- **Cross-harness ready:** native defaults for Antigravity (`agy`), plus drop-in adapter guides in `HARNESSES.md`, `CLAUDE.md` (Claude Code), and `AGENTS.md` (Codex, OpenCode, Copilot CLI, OMP). Zero hardcoded host paths.
+- **Cross-harness ready:** tested natively on Antigravity (`agy`), with experimental drop-in adapter guides in `HARNESSES.md`, `CLAUDE.md` (Claude Code), and `AGENTS.md` (Codex, OpenCode, Copilot CLI, OMP). Zero hardcoded host paths.
 
 ---
 
@@ -45,29 +45,34 @@ Both skills are **100% standalone** (no cross-directory runtime dependency) and 
 
 Requires **Node.js 18+** (zero external npm dependencies).
 
-### Google Antigravity (`agy`)
+### Google Antigravity (`agy`) *(Primary / Tested)*
 ```bash
 git clone https://github.com/younici/younici-security-skills.git
+mkdir -p ~/.gemini/config/skills
 cp -r younici-security-skills/security younici-security-skills/security-delegate ~/.gemini/config/skills/
 ```
 
-### Claude Code
+### Claude Code *(Experimental Adapter)*
 ```bash
 git clone https://github.com/younici/younici-security-skills.git
+mkdir -p ~/.claude/skills
 cp -r younici-security-skills/security younici-security-skills/security-delegate ~/.claude/skills/
 ```
 *(See `CLAUDE.md` and `HARNESSES.md` inside each skill for automatic `Agent`/`Task`, `haiku`/`sonnet`/`opus`, and `run-agents.cjs --harness claude` mappings.)*
 
-### Codex / OpenCode / Project-Local (`.agents/skills/`)
+### Codex / OpenCode / Project-Local (`.agents/skills/`) *(Experimental Adapters)*
 ```bash
 # Codex global
+mkdir -p ~/.codex/skills
 cp -r younici-security-skills/security younici-security-skills/security-delegate ~/.codex/skills/
 
 # OpenCode global
+mkdir -p ~/.config/opencode/skills
 cp -r younici-security-skills/security younici-security-skills/security-delegate ~/.config/opencode/skills/
 
 # Or project-local
-mkdir -p .agents/skills && cp -r younici-security-skills/security younici-security-skills/security-delegate .agents/skills/
+mkdir -p .agents/skills
+cp -r younici-security-skills/security younici-security-skills/security-delegate .agents/skills/
 ```
 
 ---
